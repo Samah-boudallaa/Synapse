@@ -1,0 +1,284 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Synapse</title>
+<meta name="claude:search" content="Synapse est un espace de révision à mémoire active avec une carte de neurones. Parcours guidé en cinq étapes, QCM, études de cas, recherche et examen blanc.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"><style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);--bg:#0f2226;--card:#173036;--txt:#eef7f4;--mut:#9dbab8;--line:#2d4d53;--sun:#ffc24b;--ok:#63dc9c;--ko:#ff8f85;color-scheme:dark}
+:root[data-theme=light]{--bg:#f2f7f6;--card:#fff;--txt:#132b2f;--mut:#4f6b6c;--line:#d0e0de;--ok:#14784a;--ko:#b5362f;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 "Trebuchet MS",system-ui,sans-serif;padding-left:210px}
+nav{position:fixed;inset:0 auto 0 0;width:210px;padding:calc(18px + env(safe-area-inset-top,0px)) 12px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line);overflow:auto}
+.logo{font-size:1.7rem;font-weight:800;margin:0 8px 14px}.logo i{color:var(--sun);font-style:normal}
+.sig{margin-top:auto;padding:8px;font:italic 1.35rem "Segoe Script","Brush Script MT",cursive;color:var(--sun)}
+button,input{font:inherit;color:var(--txt);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 14px}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--sun)}
+nav button{text-align:left;background:none;border-color:transparent}nav button.on{background:var(--card);border-color:var(--sun)}
+button.p{background:var(--sun);border-color:var(--sun);color:#16262a;font-weight:700}
+.top{display:flex;gap:10px;align-items:center;max-width:860px;margin:auto;padding:14px 18px}.top input{flex:1;min-width:0}
+main{max-width:860px;margin:auto;padding:4px 18px 40px}h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.15;margin:16px 0 6px}
+.box,details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 17px;margin:12px 0}summary{cursor:pointer;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.part{display:flex;gap:14px;align-items:center;text-align:left;padding:18px;border:2px solid var(--c);background:linear-gradient(110deg,color-mix(in srgb,var(--c) 24%,var(--card)),var(--card))}
+.part em{font:800 2rem Georgia,serif;color:var(--c);min-width:44px}.part span{flex:1}.part small{display:block;color:var(--mut)}
+.bar{height:7px;background:var(--line);border-radius:9px;margin-top:7px}.bar i{display:block;height:100%;border-radius:9px;background:var(--c,var(--sun))}
+.steps{display:flex;margin:18px 0}.steps button{flex:1;min-width:0;background:none;border:0;border-top:4px solid var(--line);border-radius:0;font-size:.85rem;padding:9px 2px}
+.steps button.ok{border-color:var(--ok)}.steps button.on{border-color:var(--sun);font-weight:800}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.mut{color:var(--mut)}a{color:var(--sun)}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;background:transparent}.opt.sel{border:2px solid var(--sun)}.opt.ok{border:2px solid var(--ok);color:var(--ok);font-weight:700}.opt.ko{border:2px solid var(--ko);color:var(--ko)}
+.flash{width:100%;min-height:210px;font-size:1.2rem}
+#clk{position:sticky;top:env(safe-area-inset-top,0);background:var(--sun);color:#16262a;padding:8px 14px;border-radius:10px;font-weight:700}
+@media(max-width:720px){body{padding-left:0}nav{position:static;width:auto;flex-direction:row;border:0;border-bottom:1px solid var(--line)}nav button{white-space:nowrap}.logo{margin:0;font-size:1.3rem;white-space:nowrap}.sig{display:none}.steps button{font-size:.7rem}}
+nav{width:240px;background:var(--card)}body{padding-left:240px}nav h3{font-size:.85rem;color:var(--mut);margin:14px 10px 2px;border-top:1px solid var(--line);padding-top:10px}nav button.on{background:var(--sun);color:#16262a;font-weight:700}
+#burger{display:none}.brain{width:100%;height:auto;background:var(--card);border-radius:20px;border:1px solid var(--line)}.brain .n{cursor:pointer}.brain .n:hover,.brain .n:focus{stroke:var(--txt);stroke-width:3}.brain text{font-size:15px}.brain text[font-size="30"]{font-size:30px}
+@media(max-width:720px){body{padding-left:0}#burger{display:block}nav{position:fixed;inset:0 auto 0 0;width:240px;flex-direction:column;z-index:9;transform:translateX(-100%);visibility:hidden}.menu nav{transform:none;visibility:visible}.sig{display:block}.logo{margin:0 8px 8px}.brain text{font-size:22px}}
+nav button{display:flex;align-items:center;gap:12px;flex:none;min-height:40px;padding:8px 12px}nav button svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85}nav h3{font-weight:600}
+.me{margin-top:auto;flex:none;text-align:center;padding:16px 8px 12px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--sun) 16%,var(--card)),var(--bg))}
+.me b{display:block;font:400 2rem/1.2 'Great Vibes','Segoe Script',cursive;color:var(--sun);white-space:nowrap}.me .line{display:block;width:80%;height:12px;margin:0 auto 4px;fill:none;stroke:var(--sun);stroke-width:2;stroke-linecap:round}.me small{display:block;color:var(--mut);font-size:.75rem;line-height:1.5}.me div{display:flex;justify-content:center;gap:8px;margin-top:10px}.me a{font-size:.75rem;text-decoration:none;color:var(--txt);border:1px solid var(--line);border-radius:99px;padding:4px 11px}.me a:hover,.me a:focus-visible{border-color:var(--sun);color:var(--sun)}
+</style></head><body><nav id="nav"></nav><div class="top"><input id="find" type="search" placeholder="Rechercher une notion (BATNA, STAR…)  Ctrl K" aria-label="Rechercher"><button id="burger" aria-label="Menu">☰</button><button id="theme">Thème</button></div><main id="m"></main>
+<script>
+// question|bonne réponse|3 fausses|explication
+const PROF=`Un étudiant maîtrise Java mais interrompt ses collègues et refuse les retours. Dimension déficiente ?|Le savoir-être|Le savoir|Le savoir-faire|Le faire-savoir|S2 : comportements et attitudes.
+Une ESN anticipe ses besoins cloud à 3 ans et prépare un plan de formation. Démarche ?|La GPEC|Le bilan de compétences|L’évaluation 360°|La méthode STAR|S1 : anticiper les emplois et les compétences.
+« Les entreprises cherchent plus de profils data qu’il n’en existe » illustre :|Un skills gap|Une carrière nomade|Une ancre de carrière|Un turnover|Écart entre compétences demandées et disponibles.
+Sara, experte back-end, comprend aussi le design et la gestion de projet. Son profil est :|En T|En I, purement expert|Généraliste sans spécialité|Figé|S2 : expertise profonde et culture large.
+Quelle formulation démontre le mieux une compétence sur un CV ?|« API Python livrée : temps de réponse réduit de 30 % »|« Très motivé et dynamique »|« Bonnes notions de Python »|« Passionné par l’informatique »|S7 : un résultat chiffré est un signal crédible.
+Dans STAR, « j’ai réécrit les requêtes et ajouté un index » correspond à :|L’action|La situation|La tâche|Le résultat|S10 : ce que vous avez fait.
+Avant une négociation salariale, qu’est-ce qui renforce le plus le candidat ?|Une offre alternative ferme|Un salaire demandé très élevé|Un pitch appris par cœur|Un long CV|S11 : c’est une BATNA réelle.
+Un salarié change d’entreprise tous les 3 ans pour bâtir son parcours. Carrière :|Nomade|Organisationnelle|Figée|En déclin|S3 : pilotée par l’individu.
+Promu manager, Ali revient vers l’expertise technique. Notion ?|L’ancre de carrière|Le marché du travail|La veille légale|Le recrutement externe|S3 : Schein.
+Une recrue démissionne : les promotions promises n’existaient pas.|Rupture du contrat psychologique|Défaut de savoir|Carrière organisationnelle réussie|Skills gap|Les attentes réciproques n’ont pas été tenues (notion absente du manuel).
+Une « ESN » désigne :|Une entreprise de services du numérique|Une école du numérique|Une entité de sécurité|Un syndicat|Principal recruteur IT (S1).
+Première étape d’une démarche GPEC ?|Le diagnostic|Le plan d’ajustement|La projection qualitative|La projection chiffrée|S1 : diagnostic, projections, ajustement.
+En GRH, la logique de compétence a succédé à la logique de :|Poste|Salaire|Réseau|Diplôme|S2.
+Le « savoir-évoluer » renvoie surtout à :|L’apprentissage continu|L’ancienneté acquise|La maîtrise d’un seul outil|Le réseau personnel|S2.
+Laquelle est une hard skill ?|La programmation SQL|L’écoute|La gestion du stress|L’empathie|Technique, mesurable et certifiable.
+En entretien, lequel relève du para-verbal ?|L’intonation|Le choix des mots|La posture|Le CV|Verbal : mots. Para-verbal : voix. Non verbal : corps.
+Un compte GitHub actif apporte surtout :|Une preuve technique vérifiable|Un diplôme équivalent|Un salaire garanti|Un test de personnalité|S5 et S8.
+Un étudiant de licence qui découvre les métiers est en phase :|D’exploration|De maintien|De retrait|De déclin|S3.
+Analyser compétences et motivations pour bâtir un projet, c’est :|Un bilan de compétences|Un référentiel|Une GPEC|Une veille|S3.
+Dans l’évaluation 360°, le retour provient :|De plusieurs sources|Du seul manager|Du seul salarié|Des seuls clients|S13.
+Quel est un outil de veille du marché de l’emploi ?|Les salons et forums|Le bulletin de paie|Le règlement intérieur|La facture|Veille : observer le marché.
+Le turnover mesure :|Le renouvellement des effectifs|L’absentéisme|La mobilité interne|La productivité|Entrées et départs.
+Présenter honnêtement un poste, contraintes comprises, c’est :|Une présentation réaliste de l’emploi|Un branding personnel|Un bilan de compétences|Une veille|Elle limite les déceptions et les départs.
+Quel dispositif facilite le mieux l’intégration d’une recrue ?|Un tutorat structuré|Un contrôle accru des erreurs|Un long cours seul|Une note de service|S4 et S12.
+Nora compare les compétences citées dans 30 offres. Elle :|Réalise une veille du marché|Passe une évaluation 360°|Négocie son salaire|Applique la méthode STAR|S1 : veille.
+Quel profil LinkedIn est le plus convaincant ?|Un titre précis et des projets décrits|Une photo sans texte|Une liste de loisirs|Le mot « disponible » seul|S5.
+« Racontez un conflit d’équipe » : le recruteur évalue surtout :|Des compétences comportementales|La syntaxe d’un langage|Le diplôme|La vitesse de frappe|Question comportementale (S10).
+Pour adapter un CV à une offre, il faut d’abord :|Repérer les compétences demandées|Allonger le document|Ajouter des loisirs|Changer la police|S7.
+« Parlez-moi de vous » : la meilleure réponse est :|Un pitch bref lié au poste|Le récit de toute sa vie|La liste des notes|Une question sur le salaire|S14.
+Quel objectif professionnel est le mieux formulé ?|Obtenir un stage en test logiciel d’ici juin|Réussir ma carrière|Travailler dans l’informatique|Gagner plus|Précis et daté (SMART).
+Le réseautage consiste surtout à :|Entretenir des relations professionnelles|Envoyer le même message à tous|Collectionner des contacts|Attendre les offres|S6.
+Quelle est une preuve de compétence collective ?|Un projet livré en équipe avec un rôle précisé|Un certificat de présence|Un loisir individuel|Une note de cours|S7 et S8.
+Face à une offre reçue, la conduite la plus prudente est :|Évaluer l’ensemble des conditions|Accepter sans lire|Refuser par principe|Ne pas répondre|S11.
+Après un entretien, le geste le plus professionnel est :|Envoyer un bref remerciement|Appeler toutes les heures|Critiquer le jury en ligne|Disparaître|S11 : sous 24 à 48 h.
+Un développeur suit chaque mois une formation courte. Il entretient :|Son employabilité|Son ancienneté|Son statut|Son salaire fixe|S1 et S14.
+Un tuteur donne des retours réguliers à une recrue. Effet attendu ?|Une montée en compétence|Une baisse des échanges|Une promotion automatique|La suppression des règles|S12.`;
+const PLUS=`La théorie du signal est due à :|Spence (1973)|Becker (1964)|Schein (1978)|Bercoff (2009)|S1.
+Le modèle CPM signifie :|Compétences, Personnalité, Motivations|Carrière, Poste, Métier|Compétences, Potentiel, Mérite|Contexte, Projet, Mission|S4.
+Pour Le Boterf, la compétence suppose :|Savoir, vouloir et pouvoir agir|Diplôme, ancienneté et poste|Savoir et savoir-faire seuls|Réseau, signal et salaire|S2.
+La validité prédictive la plus faible revient à :|La graphologie|L’entrevue structurée|Le test d’aptitudes cognitives|La mise en situation|S10.
+Le marché caché comprend :|Cooptation, vivier, candidatures spontanées|Les seules petites annonces|Les concours publics affichés|Les offres LinkedIn publiées|S6.
+BATNA désigne :|La meilleure solution de rechange sans accord|Le salaire minimum légal|Le compromis final|La position affichée|S11, Fisher et Ury.
+Selon Follett, qu’est-ce qui met fin à un conflit ?|L’intégration|La domination|Le compromis|L’évitement|S15.
+Les 4 gestes de Bercoff face à l’agression :|Pause, reformuler, reconnaître, dédramatiser|Répliquer, esquiver, céder, sanctionner|Écouter, juger, trancher, noter|Situation, tâche, action, résultat|S15.
+Le modèle 70:20:10 attribue 70 % des apprentissages à :|L’expérience|La formation formelle|Les pairs|La lecture|S12.
+Dans la matrice d’Eisenhower, une tâche importante non urgente doit être :|Planifiée|Traitée immédiatement|Déléguée|Ignorée|S12.
+La lettre de motivation éclaire surtout :|Les motivations|Les compétences techniques|Le niveau de salaire|L’ancienneté|S9.`;
+const P=s=>s.split('\n').map(l=>{const a=l.split('|');return{q:a[0],o:a.slice(1,5),e:a[5]}});
+const Q1=P(PROF),Q2=P(PLUS),ALL=Q1.concat(Q2);
+const CASES=[
+['NexaTech : conflit en équipe IT','Karim (lead) veut refondre l’application en microservices ; Sophie (senior) préfère moderniser progressivement le monolithe. Silences et rétention d’information, puis affrontement ouvert en réunion. La PO exige la livraison en un mois sans réduire le périmètre. Le directeur technique veut imposer le choix de Karim ; les juniors se désengagent.',P(`Comment caractériser l’évolution du conflit ?|Conflit d’opinion latent devenu ouvert et affectif|Simple malentendu passager|Conflit d’objectifs pour une promotion|Crise sans aucun signal préalable|Corrigé validé en classe.
+Si le directeur impose la solution de Karim (Follett) :|Domination : le conflit est seulement suspendu|Intégration : les deux sont satisfaits|Compromis : concessions équitables|Arbitrage créant un consensus spontané|Corrigé validé en classe.
+Comment désamorcer l’agressivité en réunion (Bercoff) ?|Pause, reformuler les griefs, reconnaître les émotions, dédramatiser|Répliquer, imposer le silence, sanctionner|Confier la décision au client et exiger des excuses|Écarter Sophie pour éviter l’affrontement|S15.
+Comment sortir durablement du blocage ?|Médiation neutre, passer des positions aux intérêts, co-construire|Remplacer Karim et Sophie|Négocier sur les positions et imposer la meilleure BATNA|Aller directement en justice|Corrigé validé en classe.
+Le désengagement des juniors correspond, chez Hirschman, à :|La défection|La prise de parole|L’intégration|La cooptation|S15.`)],
+['Multico : numérisation des commerciaux','Des commerciaux reçoivent portables et base centralisée (1995-1996), avec 3 jours de formation. Ils sont peu consultés et la RH intervient peu. Logiciels défaillants, saisie en plus : 50 % jugent le travail plus difficile, 80 % travaillent plus d’heures, turnover de plus de 50 % contre 12-15 %.',P(`Quel changement de compétences la numérisation impose-t-elle ?|Maîtriser outil et données en plus de la relation client|Abandonner la relation avec les prescripteurs|Devenir développeurs|Aucun changement|Le métier s’élargit.
+Pourquoi le projet échoue-t-il malgré la formation ?|Système défaillant, perte d’autonomie, salariés peu associés|Refus de toute technologie|Salaires trop élevés|Formation trop longue|Le pouvoir agir manque (Le Boterf).
+Quel rôle la RH aurait-elle dû jouer ?|Associer les salariés tôt, évaluer la charge, accompagner|Seulement organiser la paie|Sanctionner les réticents|Attendre la fin du déploiement|Consultation dès la conception.
+Quelle action est prioritaire ?|Fiabiliser le système avec les utilisateurs puis former en continu|Renforcer le contrôle de la saisie|Recruter pour remplacer les partants|Ajouter des objectifs commerciaux|Traiter la cause avant les symptômes.
+Un turnover de plus de 50 % signale :|Un renouvellement anormal des effectifs|Une forte implication|Une GPEC réussie|Une baisse de l’absentéisme|Bien au-delà du niveau habituel.`)],
+['Gamages : recrutement et sélection','Un grand magasin londonien orienté client ouvre à Newcastle et doit recruter 80 conseillers de vente. Les plus performants incarnent les valeurs et ont des scores élevés au test d’aptitude mentale (GMA). La conseillère RH, psychologue, doit concevoir la sélection.',P(`Par quoi commencer l’élaboration de la sélection ?|Analyser le poste et les meilleurs vendeurs pour établir le profil|Choisir des tests disponibles en ligne|Lancer des entretiens libres|Trier selon l’âge|Les exigences découlent des missions (S4).
+Quelle combinaison d’outils est la plus solide ?|Test GMA, mise en situation client et entretien structuré|Graphologie et entretien libre|CV seul|Test de personnalité seul|Outils à validité élevée (S10).
+Que vérifie la validité prédictive ?|Les mieux notés sont ensuite les plus performants|Le test plaît aux candidats|Le test coûte peu|Le test est rapide|Suivre les performances après embauche.
+Pourquoi utiliser une grille commune en entretien ?|Réduire la subjectivité et comparer équitablement|Raccourcir le contrat|Supprimer la décision collégiale|Favoriser la première impression|Entretien structuré.
+Quel élément des valeurs évaluer en mise en situation ?|Le service au client|La programmation|La vitesse de frappe|La gestion de la paie|Validité de contenu : proche du métier.`)]];
+const COURS=`1. Marché IT|Marché : ajustement offre/demande. Segmentation (Doeringer et Piore). Capital humain (Becker), signal (Spence). Pénurie, obsolescence, internationalisation. GPEC : diagnostic, projection quantitative, qualitative, ajustement.
+2. Compétence|Poste → compétence. Savoirs, savoir-faire, savoir-être, savoir-évoluer. Le Boterf : savoir, vouloir, pouvoir agir. Profil en T.
+3. Carrière|Exploration, maîtrise, maintenance, désengagement. Traditionnelle ou nomade. Succès objectif et subjectif. 8 ancres de Schein. Bilan, 360°.
+4. Offre d’emploi|Besoin, sourcing, sélection, décision, intégration. Fiche de poste (quoi), fiche de profil (qui). CPM. Mise en situation : fiabilité moyenne 40 %.
+5. LinkedIn, GitHub|LinkedIn n’est pas un CV (Bladier). Titre, résumé, dernier poste, formation. GitHub : signal vérifiable. Cohérence.
+6. Branding, réseau|Marché caché. Cooptation. Identité (construite) et réputation. Cartographier, solliciter, participer, entretenir.
+7. CV|Surtout les compétences, déclaratif. 5 secondes, mots-clés. Contexte / rôle / résultat. Biais (Beauregard).
+8. Portfolio|3 à 5 projets. Sélectionner, documenter, organiser, relier. README, commits réguliers.
+9. Lettre|Couvre les motivations. Accroche, adéquation, clôture. Personnalisée = signal coûteux.
+10. Entretien|RH et technique. Validité élevée : mise en situation, test cognitif, entrevue structurée. Graphologie très faible. STAR.
+11. Négociation|Méthode Harvard : intérêts plutôt que positions. BATNA. Remerciement sous 24 à 48 h.
+12. Soft skills|Eisenhower, imprévus 25 %. Goleman : 5 composantes, modèle à manier avec prudence. Autorité ou influence. 70:20:10.
+13. Simulation|CPM côté recruteur, STAR côté candidat. E-recrutement, ATS. 360° formatif.
+14. Pitch|30 à 60 secondes : qui je suis, ce que je sais faire, ce que je cherche.
+15. Conflits|D’objectifs, d’opinion, affectif ; latent ou ouvert. Follett : domination, compromis, intégration. Bercoff : 4 gestes. Crise : absentéisme, turnover.`;
+const F=P(`Que signifie GPEC ?|Gestion prévisionnelle des emplois et des compétences|Gestion des primes et des congés|Grille de paie et de classement|Guide du projet en entreprise|S1.
+Qui est associé au capital humain ?|Becker|Spence|Schein|Follett|S1.
+Le « R » de STAR signifie :|Résultat|Rôle|Réseau|Recrutement|S10.
+La fiche de poste répond à la question :|Quoi ?|Qui ?|Combien ?|Quand ?|S4 : les missions.
+Les ancres de carrière sont de :|Schein|Goleman|Bercoff|Becker|S3.
+Une hard skill est :|Technique et certifiable|Un trait de caractère|Une motivation|Une relation|S2.
+La cooptation est un recrutement :|Sur recommandation d’un salarié|Par petite annonce|Par un organisme public|Par candidature spontanée|S6.
+Durée conseillée d’un pitch :|30 à 60 secondes|5 minutes|10 secondes|15 minutes|S14.
+L’étape où l’on attire les candidats :|Le sourcing|L’intégration|La décision|La sélection|S4.
+Pour un profil junior, le CV doit tenir sur :|Une page|Trois pages|Cinq pages|Sans limite|S7.`);
+const M=P(`L’approche de la segmentation du marché est due à :|Doeringer et Piore|Martory et Crozet|Lazear et Rosen|Fisher et Ury|S1 : interne et externe.
+Une offre d’emploi est :|La traduction publique des fiches de poste et de profil|Le contrat de travail|Un bilan de compétences|La grille de décision|S4.
+« Vouloir agir » renvoie à :|La motivation et l’incitation|Les ressources disponibles|Les moyens matériels|Le diplôme|S2.
+Succès subjectif de carrière :|Bien-être et épanouissement|Rang hiérarchique|Salaire|Nombre de promotions|S3.
+La limite du signal GitHub est qu’il|Ne montre rien du savoir-être|N’est pas vérifiable|Remplace le diplôme|Ne montre aucune compétence technique|S5.
+Les deux composantes de l’identité numérique :|Identité et réputation|CV et lettre|Titre et photo|Réseau et salaire|S6.
+La méthode de rédaction d’une expérience sur le CV :|Contexte, rôle, résultat|Pause, reformuler, reconnaître|Diagnostic, projection, plan|Analyser, négocier, relancer|S7.
+La lettre de recommandation est :|Facultative, son absence ne pénalise pas|Obligatoire|Réservée aux juniors|Un substitut au CV|S9.
+La validité de contenu vérifie :|L’adéquation de l’outil au métier|La prédiction de la performance|Le coût de l’outil|La durée du test|S10.
+Le coaching s’exerce :|Hors de tout lien hiérarchique|Par le supérieur direct uniquement|Comme une sanction|Seulement en individuel|S12.
+La crise s’annonce surtout par :|La hausse de l’absentéisme|La baisse des erreurs|Plus de coopération|Un turnover en baisse|S15.
+L’évaluation 360° reste efficace si elle est :|Confidentielle et formative|Liée aux primes|Publique|Faite par le seul manager|S13.`);
+const D=P(`Selon Becker puis Spence, le diplôme est respectivement :|Un investissement puis un signal|Un signal puis un investissement|Une ancre puis un réseau|Une compétence puis une motivation|Deux lectures différentes (S1).
+Ordre correct de la GPEC :|Diagnostic, projection quantitative, qualitative, ajustement|Projection, diagnostic, ajustement, évaluation|Diagnostic, ajustement, projections|Ajustement, diagnostic, projections|S1.
+Laquelle est une « défection » (Hirschman) ?|La démission silencieuse d’un salarié frustré|Une critique en réunion|Une demande de médiation|Une négociation ouverte|S15.
+Dans le CPM, « ouverture et stabilité émotionnelle » relèvent de :|La personnalité|Les compétences|Les motivations|La fiche de poste|S4.
+Un outil à validité prédictive élevée ET coût faible à modéré :|Test d’aptitudes cognitives|Mise en situation|Entrevue structurée|Graphologie|Tableau de la S10.
+La théorie du tournoi décrit la carrière comme :|Une compétition où de petits écarts créent de grands gains|Une suite d’ancres stables|Un réseau sans concurrence|Une progression à l’ancienneté|Lazear et Rosen (S3).
+Quand la BATNA dépasse le résultat prévisible :|Négocier est inutile|Il faut accepter vite|Il faut baisser sa demande|Il faut menacer|S11.
+Un malentendu diffère d’un conflit d’intérêts car il est :|Subjectif et dissipable par la communication|Réciproque et objectif|Toujours ouvert|Réglé par la justice|S15.
+Les impondérables occupent environ :|25 % de la semaine|5 %|50 %|70 %|S12, Billet.
+Critique de Jencquel sur le modèle de Goleman :|Définition vague, affirmations peu fondées|Trop mathématique|Ignore l’empathie|Validité prédictive trop élevée|S12.
+Une « loi » de Greene prise à la lettre :|Fragilise la confiance|Développe l’empathie|Remplace le coaching|Constitue une méthode validée|S12.
+Dans l’étude de Beauregard, seul variait :|Le nom du candidat|Le diplôme|L’expérience|La lettre|S7 : biais de présélection.`);
+const I=P(`A connaît 5 langages sans projet d’équipe. B en connaît 2 et a mené un projet avec des imprévus. Poste autonome : qui privilégier ?|B, qui a montré qu’il mobilise ses ressources|A, car il connaît plus de langages|Aucun sans master|Celui qui a le CV le plus long|Le Boterf.
+Yassine sait faire et veut faire, mais n’a ni accès serveur ni temps. Que manque-t-il ?|Le pouvoir agir|Le savoir agir|Le vouloir agir|Le savoir-être|Moyens et organisation.
+Un recruteur propose 6 000 DH, votre seule autre piste est incertaine. Meilleure démarche ?|Explorer les intérêts : formation, date de révision, télétravail|Inventer une offre concurrente|Exiger 12 000 DH|Refuser sans discuter|Ne pas surestimer sa BATNA (S11).
+Le CV dit « expert Python », le GitHub n’a qu’un « initial commit ». Effet ?|Un contre-signal qui réduit la crédibilité|Un signal renforcé|Aucun effet|Une preuve de savoir-être|S5.
+Deux équipes se disputent le seul serveur de test. Que faire d’abord ?|Organiser le partage de la ressource|Sanctionner la plus bruyante|Changer les personnalités|Ignorer la tension|La cause est la situation (S15).
+Un test plaît aux candidats, mais les mieux notés échouent au poste. Il manque :|De validité prédictive|De rapidité|De confidentialité|De notoriété|S10.
+Un collègue vous crie dessus en réunion. Première réaction ?|Marquer une pause|Répliquer point par point|Quitter l’équipe|Céder immédiatement|Bercoff.
+Une entreprise forme beaucoup, mais personne n’applique faute d’outils. La leçon ?|La compétence exige aussi de pouvoir agir|Former davantage suffit|Le diplôme suffit|Le réseau est la cause|S2.
+Vous voulez un stage mais aucune offre n’existe. Meilleure action ?|Demander un entretien informationnel à un professionnel|Attendre une annonce|Envoyer 200 messages identiques|Supprimer LinkedIn|S6.
+Promotion ou rester architecte cloud passionné ? Critère le plus cohérent :|Son ancre de carrière|Le titre le plus prestigieux|L’avis le plus fréquent|L’ancienneté|S3.
+Un recruteur pose des questions différentes à chaque candidat. Risque principal ?|Comparaison subjective et moins prédictive|Entretien trop structuré|Coût nul|Validité plus élevée|S10.
+Chef de projet : la livraison est impossible sans réduire le périmètre. Que faire ?|Discuter les intérêts et prioriser ensemble avec des faits|Promettre tout et se taire|Imposer des nuits à l’équipe|Accuser les juniors|Intégration (Follett).`);
+
+ALL.push(...F,...M,...D,...I);
+
+const NC=(t,x,q)=>CASES.push([t,x,P(q)]);
+NC('CodeWave : recruter un développeur','La startup CodeWave publie « cherche ninja passionné, tout terrain ». Aucune fiche de poste. Le fondateur choisit au feeling après un entretien libre. Deux recrues sont parties en période d’essai.',`Première erreur à corriger ?|Définir la fiche de poste et la fiche de profil|Publier l’annonce sur plus de sites|Augmenter le salaire|Allonger la période d’essai|S4.
+Quel entretien proposer ?|Structuré, avec une grille commune|Libre et spontané|Graphologique|Informel autour d’un café seulement|S10.
+Quel outil complète le mieux l’entretien d’un développeur ?|Une mise en situation de code|La graphologie|La photo du CV|La lettre seule|S10 : validité élevée.
+Les départs en essai suggèrent surtout :|Des attentes mal clarifiées et une intégration faible|Une GPEC réussie|Un excès de tutorat|Une validité trop forte|S4.`);
+NC('Sara : choisir sa trajectoire','Sara, 4 ans de back-end, se voit proposer chef d’équipe. Elle adore résoudre des problèmes d’architecture, redoute les réunions et a changé deux fois d’entreprise pour apprendre.',`Son ancre dominante semble être :|La compétence technique|La compétence managériale|La sécurité|Le service à une cause|S3.
+Son parcours relève plutôt de la carrière :|Nomade|Organisationnelle stable|En désengagement|Figée|S3.
+Quel outil pour objectiver son choix ?|Le bilan de compétences|Le bulletin de paie|La facture|Le règlement intérieur|S3.
+Pour recueillir le regard des pairs et du chef :|L’évaluation à 360°|La cooptation|La méthode Harvard|Le sourcing|S3.`);
+NC('Youssef : aucun entretien','Youssef envoie le même CV à 60 offres. Titre LinkedIn : « Étudiant ». CV : « Expert Java, motivé ». GitHub : trois dépôts vides. Aucune réponse.',`Pourquoi son CV passe-t-il mal le tri ?|Il ne reprend pas les mots-clés de chaque offre|Il est envoyé trop tôt|Il n’a pas de photo|Il cite Java|S7.
+« Expert Java » sans projet est :|Une déclaration sans preuve|Un signal coûteux|Une compétence validée|Un résultat mesurable|S5.
+Action GitHub prioritaire ?|Documenter quelques projets réels avec README|Créer vingt dépôts vides|Supprimer le compte|Copier le code d’autrui|S8.
+Meilleur titre LinkedIn ?|Développeur Java back-end, recherche stage PFE|Étudiant|Disponible|Futur grand expert|S5.`);
+NC('Amine : négocier sa première offre','Amine reçoit une offre junior à 7 000 DH. Il espérait 9 000. Il n’a aucune autre offre. L’employeur dit que la grille est fixe, mais parle d’un budget formation.',`Sa BATNA est :|Faible : continuer à chercher sans offre|Une offre à 9 000 DH|Le budget formation|La grille de l’entreprise|S11.
+Démarche la plus adaptée ?|Négocier formation et date de réévaluation|Poser un ultimatum|Inventer une offre|Refuser sans réponse|S11.
+« Sur quel critère repose la grille ? » sert à :|Passer de la position aux intérêts et standards|Humilier le recruteur|Clore la discussion|Imposer un rapport de force|Harvard.
+S’il accepte, il devrait :|Fixer par écrit le rendez-vous de renégociation|Ne plus jamais en parler|Réduire son implication|Critiquer en ligne|S11.`);
+NC('Nuit de panne en production','Une application bancaire tombe à 2 h. Le chef de projet crie sur l’ingénieure DevOps, qui se tait. Les équipes dev et ops se renvoient la faute. C’est la troisième panne du mois et l’absentéisme monte.',`Ces signaux annoncent :|Un passage du conflit à la crise|Une simple divergence passagère|Une cohésion forte|Une intégration réussie|S15.
+Premier geste du responsable ?|Faire une pause et prendre de la hauteur|Désigner un coupable|Sanctionner l’ingénieure|Partir|S15 : monter au balcon.
+Comment reformuler le débat ?|« Comment rétablir et éviter la panne, ensemble ? »|« Qui a fait l’erreur ? »|« Vous êtes incompétents »|« Chacun règle son problème »|Passer du vous-moi au nous.
+Après la crise, la priorité est :|Traiter les causes avec les deux équipes|Oublier l’incident|Supprimer l’astreinte sans relais|Recruter un arbitre permanent|S15.`);
+NC('Nadia : débordée avant la livraison','Nadia, jeune cheffe de module, traite chaque message dès son arrivée, ne délègue rien et planifie 100 % de sa semaine. Elle dort mal depuis un mois.',`Son état évoque :|Une pression prolongée mal gérée : le stress|Une simple urgence d’un jour|Un skills gap|Une ancre de carrière|S12.
+Quel outil de tri ?|La matrice d’Eisenhower|La méthode STAR|Le CPM|La BATNA|S12.
+Son planning devrait :|Garder une marge pour les imprévus|Être rempli à 100 %|Ne contenir que des urgences|Être supprimé|S12 : environ 25 %.
+Pour entraîner l’équipe sans autorité :|Expliquer les décisions et partager les savoirs|Imposer par la contrainte|Garder l’information|S’attribuer le mérite|S12.`);
+const EXTRA=P(`La lettre de motivation répond surtout au :|Pourquoi ce poste et cette entreprise|Combien vous coûtez|Où vous habitez|Quand vous êtes né|S9.
+L’accroche d’une lettre doit :|Citer une raison précise liée à l’entreprise|Être générique|Répéter tout le CV|Parler du salaire|S9.
+Les trois parties conseillées d’une lettre :|Accroche, adéquation, clôture|Situation, tâche, résultat|Diagnostic, écart, plan|Contexte, rôle, résultat|S9.
+Pourquoi une lettre personnalisée est crédible ?|Elle est coûteuse à produire|Elle est longue|Elle est obligatoire|Elle remplace les tests|S9 : théorie du signal.
+Une lettre générique envoie :|Un signal de motivation faible|Une preuve technique|Un signal coûteux|Une forte adéquation|S9.
+Avant d’écrire une lettre, il faut :|Analyser l’offre et l’entreprise|Copier un modèle|Lister ses loisirs|Fixer son salaire|S9.
+La graphologie appliquée aux lettres a une validité :|Très faible|Élevée|Maximale|Supérieure aux tests cognitifs|S9 et S10.
+Les trois temps d’un pitch :|Qui je suis, ce que je sais faire, ce que je cherche|Bonjour, CV, salaire|Passé, loisirs, famille|Situation, plan, budget|S14.
+Face à un recruteur, le pitch insiste sur :|L’adéquation au poste|La vie privée|Les notes du lycée|Les critiques de l’ancien stage|S14.
+Un pitch se termine idéalement par :|Une demande claire|Une excuse|Un silence|Une critique|S14.
+Avant un entretien à distance, il faut :|Tester connexion, caméra et micro|Éteindre la caméra|Choisir un lieu bruyant|Lire ses réponses|S13.
+Côté recruteur dans la simulation, il faut :|Noter des faits observés|Se fier à la première impression|Interrompre souvent|Changer la grille par candidat|S13.
+Un ATS est :|Un logiciel de suivi des candidatures|Un test de personnalité|Un contrat de stage|Un réseau social|S13.
+Un bon débrief commence par :|Les points positifs|La note|Les reproches|La comparaison entre candidats|S13.`);
+ALL.push(...EXTRA);
+const SE=[2,1,1,2,7,10,11,3,3,4,1,1,2,2,2,10,5,3,3,13,1,1,4,4,1,5,10,7,14,3,6,7,11,11,1,12];
+ALL.forEach(q=>{const s=q.e.match(/S(\d+)/);q.s2=s?+s[1]:/Bercoff|Follett/.test(q.e)?15:2});Q1.forEach((q,i)=>q.s2=SE[i]);
+const PARTS=[['Marché et projet',[1,2,3],'#5cc8ff'],['Recherche d’emploi',[4,5,6],'#ff8f70'],['CV et portfolio',[7,8],'#63dc9c'],['Lettre de motivation',[9],'#f59ac2'],['Entretien et négociation',[10,11],'#ffc24b'],['Soft skills et conflits',[12,15],'#b7d957'],['Simulation et pitch',[13,14],'#4fd8c8']];
+const FI=COURS.split('\n').map(l=>l.split('|')),BANK=ALL.concat(CASES.flatMap(c=>c[2]));
+let S={best:0,err:{},lu:{}};try{Object.assign(S,JSON.parse(localStorage.getItem('sbip')||'{}'))}catch(e){}
+S.ok=S.ok||{};S.box=S.box||{};S.due=S.due||{};S.st=S.st||{};
+const save=()=>{try{localStorage.setItem('sbip',JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i),m=$('m'),nav=$('nav');let T;
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const el=(t,h,c)=>{const e=document.createElement(t);if(h!=null)e.innerHTML=h;if(c)e.className=c;return e};
+const btn=(t,f,c)=>{const b=el('button',t,c);b.onclick=f;return b};
+const errs=()=>BANK.filter(q=>S.err[q.q]),qs=p=>ALL.filter(q=>p[1].includes(q.s2)),pct=l=>Math.round(l.filter(q=>S.ok[q.q]).length/l.length*100);
+const day=n=>new Date(Date.now()-n*864e5).toDateString();
+function card(q,n,pick){const d=el('div',`<p><b>${n}. ${q.q}</b></p>`,'box');mix(q.o).forEach(o=>{const b=btn(o,()=>pick(o,b,d),'opt');d.append(b)});return d}
+function mark(q,d,v){d.querySelectorAll('.opt').forEach(b=>{b.disabled=true;b.classList.remove('sel');if(b.textContent==q.o[0])b.classList.add('ok');else if(b.textContent==v)b.classList.add('ko')});
+if(v==q.o[0]){delete S.err[q.q];S.ok[q.q]=1}else{S.err[q.q]=1;delete S.ok[q.q]}{const k=q.q;S.box[k]=v==q.o[0]?Math.min(3,(S.box[k]||0)+1):0;S.due[k]=Date.now()+[0,.4,1,3][S.box[k]]*864e5}save();d.append(el('p',(v==q.o[0]?'Juste. ':v?'Faux. ':'Sans réponse. ')+q.e,'mut'))}
+function run(list,box,end){let i=0,s=0;(function next(){box.innerHTML='';if(!list.length){box.append(el('p','Rien à rejouer ici.','box'));return}
+if(i==list.length){box.append(el('h2',`Score : ${s} sur ${list.length}`),btn(end?'Étape suivante':'Recommencer',end||(()=>{i=s=0;next()}),'p'));return}
+const q=list[i];box.append(card(q,`${i+1} sur ${list.length}`,(v,b,d)=>{if(v==q.o[0])s++;mark(q,d,v);if(list.again&&v!=q.o[0]&&list.length<24)list.push(q);const n=btn('Continuer',()=>{i++;next()},'p');d.append(n);n.focus()}))})()}
+function series(t,list){open_('');m.append(el('h1',t));const z=el('div');m.append(z);run(list,z)}
+function fiche(i,op){const d=el('details',`<summary>Séance ${i+1} · ${FI[i][0].replace(/^\d+\. /,'')}</summary><p>${FI[i][1].replace(/\. /g,'.<br>')}</p>`),t=()=>S.lu[i]?'Comprise ✓':'J’ai compris',b=btn(t(),()=>{S.lu[i]=!S.lu[i];save();b.textContent=t()});d.open=op;d.append(b);return d}
+const STEPS=['L’essentiel','Mémoriser','Quiz','Correction','Bilan'];
+function parcours(k,step){open_('Accueil');const p=PARTS[k],l=qs(p),st=S.st[k]=S.st[k]||{};
+const done=[p[1].every(n=>S.lu[n-1]),st[1],st[2],st[2]&&!l.some(q=>S.err[q.q]),pct(l)>=80];
+m.append(btn('Tous les parcours',()=>go('Accueil')),el('h1',p[0]));const bar=el('div',null,'steps');STEPS.forEach((n,i)=>bar.append(btn((done[i]?'✓ ':'')+n,()=>parcours(k,i),(i==step?'on':done[i]?'ok':''))));const z=el('div');m.append(bar,z);
+const nxt=()=>{if(step<3)st[step]=1;save();parcours(k,step+1)};
+if(step==0){p[1].forEach(n=>z.append(fiche(n-1,true)));z.append(btn('Passer à la mémorisation',nxt,'p'))}
+if(step==1){const d=mix(l).slice(0,8);let i=0;(function f(){z.innerHTML='';if(i==d.length)return nxt();const q=d[i];let v=false;const c=btn(q.q,()=>{v=!v;c.innerHTML=v?`<b>${q.o[0]}</b><br><small>${q.e}</small>`:q.q},'flash');z.append(el('p',`Carte ${i+1} sur ${d.length}. Réponds, puis touche la carte.`,'mut'),c,btn('Carte suivante',()=>{i++;f()},'p'))})()}
+if(step==2)run(mix(l).sort((a,b)=>!!S.ok[a.q]-!!S.ok[b.q]).slice(0,10),z,nxt);
+if(step==3)run(l.filter(q=>S.err[q.q]),z);
+if(step==3)z.append(btn('Voir le bilan',nxt,'p'));
+if(step==4){const v=pct(l);z.append(el('div',`<h2>${v} % de maîtrise</h2><p>${v>=80?'Partie solide. Passe à la suivante.':'Vise 80 % : refais un quiz sur les questions non réussies.'}</p>`,'box'),btn('Nouveau quiz',()=>parcours(k,2),'p'))}}
+const box=q=>S.box[q.q]||0,COL=['var(--line)','#ff8f85','#ffc24b','#63dc9c'],lvl=q=>S.err[q.q]?1:box(q)>=2?3:box(q)?2:0;
+const session=()=>mix(BANK).sort((a,b)=>rank(a)-rank(b)).slice(0,12),rank=q=>S.err[q.q]?0:!S.box[q.q]?2:S.due[q.q]<=Date.now()?1:3;
+function memo(){open_('Session mémoire');m.append(el('h1','Session mémoire'),el('p','12 questions choisies pour toi. Une question ratée revient avant la fin.','mut'));const z=el('div');m.append(z);const l=session();l.again=true;run(l,z)}
+function brain(){const NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg'),z=el('div'),add=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);s.append(e);return e};s.setAttribute('viewBox','0 0 800 620');s.setAttribute('class','brain');
+const groups=PARTS.map(p=>[p[0],qs(p)]).concat([['Études de cas',CASES.flatMap(c=>c[2])]]);
+groups.forEach(([name,l],g)=>{const a=g/groups.length*6.283,cx=400+Math.cos(a)*270,cy=310+Math.sin(a)*210;let px=cx,py=cy;add('line',{x1:400,y1:310,x2:cx,y2:cy,stroke:'var(--line)'});
+l.forEach((q,i)=>{const r=5.6*Math.sqrt(i),t=i*2.4,x=cx+r*Math.cos(t),y=cy+r*Math.sin(t),v=lvl(q);const c=add('circle',{cx:x,cy:y,r:v?5:3.8,fill:v?COL[v]:'var(--mut)',class:'n',tabindex:0});c.onclick=c.onkeydown=()=>{z.innerHTML='';const b=el('div');z.append(b);run([q],b,()=>go('Ma carte mémoire'));z.scrollIntoView({behavior:'smooth'})}});
+add('text',{x:cx,y:cy+(Math.sin(a)<-.3?-62:70),'text-anchor':'middle',fill:'var(--txt)'}).textContent=name});
+const known=BANK.filter(q=>lvl(q)==3).length;add('text',{x:400,y:318,'text-anchor':'middle',fill:'var(--sun)','font-size':30,'font-weight':800}).textContent=Math.round(known/BANK.length*100)+' %';
+m.append(el('p',`${known} neurones ancrés sur ${BANK.length}. Touche un point pour répondre. Vert : réussi deux fois. Orange : une fois. Rouge : à revoir.`,'mut'),s,z)}
+function recall(){const l=session();let i=0;const z=el('div');m.append(el('h1','Rappel actif'),el('p','Sans les choix : dis la réponse à voix haute, puis vérifie. Espace pour retourner.','mut'),z);
+(function f(){z.innerHTML='';if(i==l.length){z.append(el('p','Série terminée.','box'),btn('Nouvelle série',()=>go('Rappel actif'),'p'));return}const q=l[i],c=btn(q.q,()=>{c.innerHTML=`<b>${q.o[0]}</b><br><small>${q.e}</small>`;r.hidden=false},'flash'),r=el('div',null,'row');r.hidden=true;
+const rate=ok=>{const k=q.q;S.box[k]=ok?Math.min(3,box(q)+1):0;S.due[k]=Date.now()+[0,.4,1,3][S.box[k]]*864e5;if(ok){delete S.err[k];S.ok[k]=1}else{S.err[k]=1;delete S.ok[k];l.push(q)}save();i++;f()};
+r.append(btn('Je ne savais pas',()=>rate(false)),btn('Je savais',()=>rate(true),'p'));z.append(el('p',`${l.length-i} cartes restantes`,'mut'),c,r);c.focus()})()}
+function home(){const g=PARTS.findIndex(p=>pct(qs(p))<80),e=errs().length;
+m.append(el('h1','Ton cap : 20 sur 20'),el('p','Une partie à la fois : comprendre, mémoriser, s’entraîner, corriger.','mut'));
+brainTeaser();m.append(btn('Lancer une session mémoire',memo,'p'),btn(g<0?'Passer l’examen blanc':'Continuer : '+PARTS[g][0],()=>g<0?go('Examen blanc'):parcours(g,0),'p'),el('h2','Choisis une partie'));
+const grid=el('div',null,'grid');PARTS.forEach((p,k)=>{const l=qs(p),v=pct(l),b=btn(`<em>${k+1}</em><span><b>${p[0]}</b><small>${l.length} questions, ${v} % de maîtrise</small><div class="bar"><i style="width:${v}%"></i></div></span>`,()=>parcours(k,0),'part');b.style.setProperty('--c',p[2]);grid.append(b)});m.append(grid);
+if(e)m.append(el('p',`${e} erreurs t’attendent.`),btn('Les corriger',()=>go('Mes erreurs')))}
+function brainTeaser(){const n=BANK.filter(q=>lvl(q)==3).length;m.append(el('div',`<b>${n} réponses ancrées sur ${BANK.length}</b><div class="bar"><i style="width:${n/BANK.length*100}%"></i></div><p class="mut">Une réponse est ancrée après deux réussites.</p>`,'box'))}
+const PAGES={'Accueil':home,'Ma carte mémoire':brain,'Session mémoire':memo,'Rappel actif':recall,'Fiches':()=>{m.append(el('h1','Fiches'));FI.forEach((x,i)=>m.append(fiche(i)))},
+'Défi du jour':()=>{let h=[...day(0)].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);const a=ALL.slice(),l=[];while(l.length<5){h=(h*48271)%2147483647;l.push(a.splice(h%a.length,1)[0])}m.append(el('h1','Défi du jour'),el('p','5 questions, les mêmes toute la journée.','mut'));const z=el('div');m.append(z);run(l,z)},
+'Mode urgence':()=>{m.append(el('h1','Mode urgence'),el('p','L’examen approche : les questions projetées en classe, les non réussies d’abord.','mut'));const z=el('div');m.append(z);run(mix(Q1).sort((a,b)=>!!S.ok[a.q]-!!S.ok[b.q]).slice(0,20),z)},
+'Études de cas':()=>{m.append(el('h1','Études de cas'));const r=el('div',null,'row'),z=el('div');CASES.forEach(c=>r.append(btn(c[0],()=>{z.innerHTML='';const x=el('div');z.append(el('div',c[1],'box'),x);run(c[2],x)})));m.append(r,z)},
+'Mes erreurs':()=>{m.append(el('h1','Mes erreurs'));const z=el('div');m.append(z);run(errs(),z)},
+'Examen blanc':()=>{m.append(el('h1','Examen blanc'),el('p','30 QCM et un cas de 5 questions, 1 h 30. Format proposé pour l’entraînement.'),btn('Démarrer',exam,'p'))}};
+function exam(){open_('Examen blanc');const c=mix(CASES)[0],list=mix(ALL).slice(0,30).concat(c[2]),ans={},cards=[],end=Date.now()+54e5,clk=el('div');clk.id='clk';m.append(clk);
+list.forEach((q,i)=>{if(i==30)m.append(el('h2',c[0]),el('div',c[1],'box'));const d=card(q,i+1,(v,b,d)=>{ans[i]=v;d.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x==b));tick()});cards.push(d);m.append(d)});
+const stop=btn('Terminer et corriger',fin,'p');m.append(stop);
+function fin(){clearInterval(T);stop.remove();let s=0;list.forEach((q,i)=>{if(ans[i]==q.o[0])s++;mark(q,cards[i],ans[i])});const n=Math.round(s/list.length*200)/10;S.best=Math.max(S.best,n);save();clk.textContent=`Note : ${n}/20. Meilleure note : ${S.best}/20.`;scrollTo(0,0)}
+function tick(){const t=Math.max(0,Math.round((end-Date.now())/1000));clk.textContent=`${Math.floor(t/60)} min ${t%60} s, ${Object.keys(ans).length} sur ${list.length} répondues`;if(!t)fin()}
+T=setInterval(tick,1000);tick()}
+function open_(n){clearInterval(T);m.innerHTML='';nav.querySelectorAll('button').forEach(b=>b.className=b.textContent==n?'on':'');scrollTo(0,0)}
+function go(n){open_(n);PAGES[n]()}
+nav.append(el('div','Syn<i>apse</i>','logo'));[['Explorer',['Accueil','Ma carte mémoire']],['Mémoriser',['Session mémoire','Rappel actif','Fiches']],['S’entraîner',['Études de cas','Examen blanc','Mode urgence','Défi du jour']],['Corriger',['Mes erreurs']]].forEach(([g,l])=>{nav.append(el('h3',g));l.forEach(n=>nav.append(btn(n,()=>{document.body.classList.remove('menu');go(n)})))});
+$('burger').onclick=()=>document.body.classList.toggle('menu');const IC={'Accueil':'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z','Ma carte mémoire':'M6 6l6 6 6-6M12 12v7M6 4v4M4 6h4M18 4v4M16 6h4M10 19h4','Session mémoire':'M13 2L4 14h7l-1 8 9-12h-7z','Rappel actif':'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5','Fiches':'M12 6C10 4 6 4 3 5v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14','Études de cas':'M4 8h16v12H4zM9 8V5h6v3M4 13h16','Examen blanc':'M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 9v4l3 2M9 2h6','Mode urgence':'M6 18v-6a6 6 0 0 1 12 0v6M4 21h16M4 18h16M12 2v2','Défi du jour':'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8','Mes erreurs':'M5 3h14v18H5zM9 9l6 6M15 9l-6 6'};
+nav.querySelectorAll('button').forEach(b=>b.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[b.textContent]}"/></svg>`));
+nav.append(el('div','<b>Samah Boudallaa</b><svg class="line" viewBox="0 0 160 12" aria-hidden="true"><path d="M4 8C40 2 90 2 120 6s30 2 36-3"/></svg><small>Data Science Student<br>Data Engineering &amp; AI</small><div><a href="https://github.com/Samah-boudallaa" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/samah-boudallaa-92409a329" target="_blank" rel="noopener">LinkedIn</a></div>','me'));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+$('find').oninput=e=>{const v=norm(e.target.value.trim());if(v.length<2)return go('Accueil');open_('');const f=FI.map((x,i)=>i).filter(i=>norm(FI[i].join(' ')).includes(v)),l=BANK.filter(q=>norm(q.q+q.o[0]+q.e).includes(v));
+m.append(el('h2',`${f.length} fiches, ${l.length} questions`));f.forEach(i=>m.append(fiche(i)));if(l.length)m.append(btn('M’entraîner sur ces questions',()=>series('Recherche',l),'p'))};
+$('theme').onclick=()=>{const r=document.documentElement;r.dataset.theme=S.theme=r.dataset.theme=='light'?'dark':'light';save()};
+document.documentElement.dataset.theme=S.theme||'dark';
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='k'){e.preventDefault();$('find').focus();return}
+if(e.target.tagName=='INPUT'||e.ctrlKey||e.metaKey||e.altKey||!/^[1-4]$/.test(e.key)||$('clk'))return;const b=m.querySelector('.opt:not(:disabled)');if(b)b.parentElement.querySelectorAll('.opt')[e.key-1].click()});
+go('Accueil');
+</script></body></html>

@@ -5,7 +5,7 @@
 **Un espace de révision à mémoire active pour l'insertion professionnelle en informatique.**
 Fiches, rappel actif, QCM, études de cas et examen blanc, dans un seul fichier HTML.
 
-[![Démo](https://img.shields.io/badge/Démo_en_ligne-ffc24b?style=for-the-badge)](https://samah-boudallaa.github.io/synapse/)
+[![Démo](https://img.shields.io/badge/Démo_en_ligne-ffc24b?style=for-the-badge)](https://samah-boudallaa.github.io/Synapse/)
 
 ![HTML5](https://img.shields.io/badge/HTML5-e34f26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572b6?logo=css3&logoColor=white)

@@ -31,6 +31,20 @@ nav{width:240px;background:var(--card)}body{padding-left:240px}nav h3{font-size:
 nav button{display:flex;align-items:center;gap:12px;flex:none;min-height:40px;padding:8px 12px}nav button svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85}nav h3{font-weight:600}
 .me{margin-top:auto;flex:none;text-align:center;padding:16px 8px 12px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--sun) 16%,var(--card)),var(--bg))}
 .me b{display:block;font:400 2rem/1.2 'Great Vibes','Segoe Script',cursive;color:var(--sun);white-space:nowrap}.me .line{display:block;width:80%;height:12px;margin:0 auto 4px;fill:none;stroke:var(--sun);stroke-width:2;stroke-linecap:round}.me small{display:block;color:var(--mut);font-size:.75rem;line-height:1.5}.me div{display:flex;justify-content:center;gap:8px;margin-top:10px}.me a{font-size:.75rem;text-decoration:none;color:var(--txt);border:1px solid var(--line);border-radius:99px;padding:4px 11px}.me a:hover,.me a:focus-visible{border-color:var(--sun);color:var(--sun)}
+
+.hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:radial-gradient(circle at 12% 20%,color-mix(in srgb,var(--sun) 22%,var(--card)),var(--card) 65%);border:1px solid var(--line);border-radius:22px;padding:20px;margin:8px 0}
+.hero>div:nth-child(2){flex:1;min-width:190px}.hero h1{font-size:1.5rem;margin:0}.hero p{margin:4px 0}
+.ring{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--sun) calc(var(--v)*1%),var(--line) 0);flex:none}
+.ring span{width:84px;height:84px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;font-weight:800;line-height:1.1}.ring small{display:block;font-weight:400;font-size:.7rem;color:var(--mut)}
+.week{display:flex;gap:6px;margin-top:8px}.week i{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:normal .7rem system-ui;color:var(--mut)}.week i.on{background:var(--sun);border-color:var(--sun);color:#16262a;font-weight:700}
+.prog{height:6px;background:var(--line);border-radius:9px;margin:10px 0}.prog i{display:block;height:100%;border-radius:9px;background:var(--sun);transition:width .3s}
+.opt b.k{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:10px;border-radius:7px;border:1px solid var(--line);font-size:.8rem;color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--sun);color:#16262a;font-weight:700;padding:9px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:20;white-space:nowrap}#toast.show{opacity:1;transform:translate(-50%,0)}
+.spark{position:fixed;width:8px;height:8px;border-radius:50%;background:var(--ok);pointer-events:none;z-index:20;animation:spark .7s ease-out forwards}@keyframes spark{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+main>*{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+#tabs,#veil{display:none}
+@media(max-width:720px){main{padding-bottom:100px}#tabs{display:flex;position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:8}#tabs button{flex:1;background:none;border:0;padding:4px 0;font-size:.72rem;color:var(--mut)}#tabs button.on{color:var(--sun);font-weight:700}#tabs svg{display:block;margin:0 auto 2px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.menu #veil{display:block;position:fixed;inset:0;background:#0008;z-index:8}.menu #tabs{z-index:7}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><nav id="nav"></nav><div class="top"><input id="find" type="search" placeholder="Rechercher une notion (BATNA, STAR…)  Ctrl K" aria-label="Rechercher"><button id="burger" aria-label="Menu">☰</button><button id="theme">Thème</button></div><main id="m"></main>
 <script>
 // question|bonne réponse|3 fausses|explication
@@ -216,16 +230,21 @@ const el=(t,h,c)=>{const e=document.createElement(t);if(h!=null)e.innerHTML=h;if
 const btn=(t,f,c)=>{const b=el('button',t,c);b.onclick=f;return b};
 const errs=()=>BANK.filter(q=>S.err[q.q]),qs=p=>ALL.filter(q=>p[1].includes(q.s2)),pct=l=>Math.round(l.filter(q=>S.ok[q.q]).length/l.length*100);
 const day=n=>new Date(Date.now()-n*864e5).toDateString();
-function card(q,n,pick){const d=el('div',`<p><b>${n}. ${q.q}</b></p>`,'box');mix(q.o).forEach(o=>{const b=btn(o,()=>pick(o,b,d),'opt');d.append(b)});return d}
-function mark(q,d,v){d.querySelectorAll('.opt').forEach(b=>{b.disabled=true;b.classList.remove('sel');if(b.textContent==q.o[0])b.classList.add('ok');else if(b.textContent==v)b.classList.add('ko')});
-if(v==q.o[0]){delete S.err[q.q];S.ok[q.q]=1}else{S.err[q.q]=1;delete S.ok[q.q]}{const k=q.q;S.box[k]=v==q.o[0]?Math.min(3,(S.box[k]||0)+1):0;S.due[k]=Date.now()+[0,.4,1,3][S.box[k]]*864e5}save();d.append(el('p',(v==q.o[0]?'Juste. ':v?'Faux. ':'Sans réponse. ')+q.e,'mut'))}
-function run(list,box,end){let i=0,s=0;(function next(){box.innerHTML='';if(!list.length){box.append(el('p','Rien à rejouer ici.','box'));return}
-if(i==list.length){box.append(el('h2',`Score : ${s} sur ${list.length}`),btn(end?'Étape suivante':'Recommencer',end||(()=>{i=s=0;next()}),'p'));return}
-const q=list[i];box.append(card(q,`${i+1} sur ${list.length}`,(v,b,d)=>{if(v==q.o[0])s++;mark(q,d,v);if(list.again&&v!=q.o[0]&&list.length<24)list.push(q);const n=btn('Continuer',()=>{i++;next()},'p');d.append(n);n.focus()}))})()}
+S.days=S.days||{};const GOAL=15;let combo=0,tt;
+const toast=t=>{let e=$('toast');if(!e){e=el('div');e.id='toast';e.setAttribute('role','status');document.body.append(e)}e.textContent=t;e.className='show';clearTimeout(tt);tt=setTimeout(()=>e.className='',1800)};
+const today=()=>S.days[day(0)]||0,streak=()=>{let n=0,i=today()?0:1;while(S.days[day(i)]){n++;i++}return n};
+function spark(at){if(!at||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=at.getBoundingClientRect();for(let i=0;i<14;i++){const e=el('i',null,'spark'),a=i/14*6.283;e.style.left=r.left+36+'px';e.style.top=r.top+r.height/2+'px';e.style.setProperty('--x',Math.cos(a)*(40+i%3*18)+'px');e.style.setProperty('--y',Math.sin(a)*(40+i%3*18)+'px');document.body.append(e);setTimeout(()=>e.remove(),750)}}
+function tally(ok,at){S.days[day(0)]=today()+1;save();combo=ok?combo+1:0;if(ok){spark(at);if(navigator.vibrate&&navigator.userActivation?.hasBeenActive)navigator.vibrate(15)}if(today()==GOAL)toast('Objectif du jour atteint 🎉');else if(combo&&combo%5==0)toast(`⚡ ${combo} bonnes réponses d’affilée`)}
+function card(q,n,pick){const d=el('div',`<p><b>${n}. ${q.q}</b></p>`,'box');mix(q.o).forEach((o,i)=>{const b=btn(`<b class="k">${i+1}</b>${o}`,()=>pick(o,b,d),'opt');b.dataset.v=o;d.append(b)});return d}
+function mark(q,d,v,quiet){d.querySelectorAll('.opt').forEach(b=>{b.disabled=true;b.classList.remove('sel');if(b.dataset.v==q.o[0])b.classList.add('ok');else if(b.dataset.v==v)b.classList.add('ko')});
+if(v==q.o[0]){delete S.err[q.q];S.ok[q.q]=1}else{S.err[q.q]=1;delete S.ok[q.q]}{const k=q.q;S.box[k]=v==q.o[0]?Math.min(3,(S.box[k]||0)+1):0;S.due[k]=Date.now()+[0,.4,1,3][S.box[k]]*864e5}save();if(!quiet)tally(v==q.o[0],d.querySelector('.opt.ok'));d.append(el('p',(v==q.o[0]?'Juste. ':v?'Faux. ':'Sans réponse. ')+q.e,'mut'))}
+function run(list,box,end){let i=0,s=0,miss=new Set();(function next(){box.innerHTML='';if(!list.length){box.append(el('p','Rien à rejouer ici.','box'));return}
+if(i==list.length){const p=s/list.length;box.append(el('div',`<h2>${p==1?'Sans faute !':p>=.8?'Très solide':p>=.5?'Ça progresse':'On consolide'} · ${s} sur ${list.length}</h2>`+(miss.size?'<p class="mut">À retenir :</p>'+[...miss].map(q=>`<p>${q.q}<br><b>${q.o[0]}</b></p>`).join(''):''),'box'));if(miss.size)box.append(btn(`Rejouer mes ${miss.size} ratées`,()=>{const z=el('div');box.innerHTML='';box.append(z);run([...miss],z,end)}));box.append(btn(end?'Étape suivante':'Recommencer',end||(()=>{i=s=0;miss.clear();next()}),'p'));return}
+const q=list[i],bar=el('div',`<i style="width:${i/list.length*100}%"></i>`,'prog');box.append(bar,card(q,`${i+1} sur ${list.length}`,(v,b,d)=>{if(v==q.o[0])s++;else miss.add(q);mark(q,d,v);if(list.again&&v!=q.o[0]&&list.length<24)list.push(q);const n=btn('Continuer',()=>{i++;next();box.scrollIntoView({block:'nearest'})},'p');d.append(n);n.focus()}))})()}
 function series(t,list){open_('');m.append(el('h1',t));const z=el('div');m.append(z);run(list,z)}
 function fiche(i,op){const d=el('details',`<summary>Séance ${i+1} · ${FI[i][0].replace(/^\d+\. /,'')}</summary><p>${FI[i][1].replace(/\. /g,'.<br>')}</p>`),t=()=>S.lu[i]?'Comprise ✓':'J’ai compris',b=btn(t(),()=>{S.lu[i]=!S.lu[i];save();b.textContent=t()});d.open=op;d.append(b);return d}
 const STEPS=['L’essentiel','Mémoriser','Quiz','Correction','Bilan'];
-function parcours(k,step){open_('Accueil');const p=PARTS[k],l=qs(p),st=S.st[k]=S.st[k]||{};
+function parcours(k,step){if(!leave())return;remember({n:'Accueil',k,step});open_('Accueil');tabsOn('Accueil');const p=PARTS[k],l=qs(p),st=S.st[k]=S.st[k]||{};
 const done=[p[1].every(n=>S.lu[n-1]),st[1],st[2],st[2]&&!l.some(q=>S.err[q.q]),pct(l)>=80];
 m.append(btn('Tous les parcours',()=>go('Accueil')),el('h1',p[0]));const bar=el('div',null,'steps');STEPS.forEach((n,i)=>bar.append(btn((done[i]?'✓ ':'')+n,()=>parcours(k,i),(i==step?'on':done[i]?'ok':''))));const z=el('div');m.append(bar,z);
 const nxt=()=>{if(step<3)st[step]=1;save();parcours(k,step+1)};
@@ -247,13 +266,20 @@ const known=BANK.filter(q=>lvl(q)==3).length;add('text',{x:400,y:318,'text-ancho
 m.append(el('p',`${known} neurones ancrés sur ${BANK.length}. Touche un point pour répondre. Vert : réussi deux fois. Orange : une fois. Rouge : à revoir.`,'mut'),s,z)}
 function recall(){const l=session();let i=0;const z=el('div');m.append(el('h1','Rappel actif'),el('p','Sans les choix : dis la réponse à voix haute, puis vérifie. Espace pour retourner.','mut'),z);
 (function f(){z.innerHTML='';if(i==l.length){z.append(el('p','Série terminée.','box'),btn('Nouvelle série',()=>go('Rappel actif'),'p'));return}const q=l[i],c=btn(q.q,()=>{c.innerHTML=`<b>${q.o[0]}</b><br><small>${q.e}</small>`;r.hidden=false},'flash'),r=el('div',null,'row');r.hidden=true;
-const rate=ok=>{const k=q.q;S.box[k]=ok?Math.min(3,box(q)+1):0;S.due[k]=Date.now()+[0,.4,1,3][S.box[k]]*864e5;if(ok){delete S.err[k];S.ok[k]=1}else{S.err[k]=1;delete S.ok[k];l.push(q)}save();i++;f()};
-r.append(btn('Je ne savais pas',()=>rate(false)),btn('Je savais',()=>rate(true),'p'));z.append(el('p',`${l.length-i} cartes restantes`,'mut'),c,r);c.focus()})()}
-function home(){const g=PARTS.findIndex(p=>pct(qs(p))<80),e=errs().length;
-m.append(el('h1','Ton cap : 20 sur 20'),el('p','Une partie à la fois : comprendre, mémoriser, s’entraîner, corriger.','mut'));
-brainTeaser();m.append(btn('Lancer une session mémoire',memo,'p'),btn(g<0?'Passer l’examen blanc':'Continuer : '+PARTS[g][0],()=>g<0?go('Examen blanc'):parcours(g,0),'p'),el('h2','Choisis une partie'));
-const grid=el('div',null,'grid');PARTS.forEach((p,k)=>{const l=qs(p),v=pct(l),b=btn(`<em>${k+1}</em><span><b>${p[0]}</b><small>${l.length} questions, ${v} % de maîtrise</small><div class="bar"><i style="width:${v}%"></i></div></span>`,()=>parcours(k,0),'part');b.style.setProperty('--c',p[2]);grid.append(b)});m.append(grid);
-if(e)m.append(el('p',`${e} erreurs t’attendent.`),btn('Les corriger',()=>go('Mes erreurs')))}
+const rate=ok=>{const k=q.q;S.box[k]=ok?Math.min(3,box(q)+1):0;S.due[k]=Date.now()+[0,.4,1,3][S.box[k]]*864e5;if(ok){delete S.err[k];S.ok[k]=1}else{S.err[k]=1;delete S.ok[k];l.push(q)}save();tally(ok,c);i++;f()};
+r.append(btn('Je ne savais pas',()=>rate(false)),btn('Je savais',()=>rate(true),'p'));let x0=null;c.style.touchAction='pan-y';c.onpointerdown=e=>x0=e.clientX;c.onpointerup=e=>{if(x0!=null&&!r.hidden&&Math.abs(e.clientX-x0)>70)rate(e.clientX>x0);x0=null};c.onkeydown=e=>{if(!r.hidden&&(e.key=='ArrowLeft'||e.key=='ArrowRight'))rate(e.key=='ArrowRight')};z.append(el('p',`${l.length-i} cartes restantes`,'mut'),c,r,el('p','Après la réponse : glisse à droite (ou →) si tu savais, à gauche (ou ←) sinon.','mut'));c.focus()})()}
+function home(){const g=PARTS.findIndex(p=>pct(qs(p))<80),e=errs().length,t=today(),k=streak(),h=new Date().getHours();
+const left=S.exam?Math.round((new Date(S.exam+'T00:00')-new Date().setHours(0,0,0,0))/864e5):null;
+const week=[6,5,4,3,2,1,0].map(i=>`<i class="${S.days[day(i)]?'on':''}">${'DLMMJVS'[new Date(Date.now()-i*864e5).getDay()]}</i>`).join('');
+const hero=el('div',`<div class="ring" style="--v:${Math.min(100,t/GOAL*100)}"><span>${t}/${GOAL}<small>aujourd’hui</small></span></div><div><h1>${h<18&&h>4?'Bonjour':'Bonsoir'}</h1><p>${k?`🔥 ${k} jour${k>1?'s':''} d’affilée`:'Une réponse suffit pour lancer ta série.'}</p>${left==null||left<0?'':`<p><b>${left?`⏳ Examen dans ${left} jour${left>1?'s':''}`:'🎯 C’est le jour J. Bonne chance !'}</b></p>`}<div class="week" aria-label="7 derniers jours">${week}</div></div>`,'hero');
+const row=el('div',null,'row');row.append(btn('Session mémoire',()=>go('Session mémoire'),'p'),btn(g<0?'Passer l’examen blanc':'Continuer : '+PARTS[g][0],()=>g<0?go('Examen blanc'):parcours(g,0)));if(e)row.append(btn(`Corriger ${e} erreur${e>1?'s':''}`,()=>go('Mes erreurs')));
+m.append(hero,row,el('h2','Choisis une partie'));
+const grid=el('div',null,'grid');PARTS.forEach((p,k)=>{const l=qs(p),v=pct(l),b=btn(`<em>${v>=80?'✓':k+1}</em><span><b>${p[0]}</b><small>${l.length} questions, ${v} % de maîtrise</small><div class="bar"><i style="width:${v}%"></i></div></span>`,()=>parcours(k,0),'part');b.style.setProperty('--c',p[2]);grid.append(b)});m.append(grid);
+brainTeaser();
+const o=el('details','<summary>Réglages : date d’examen et sauvegarde</summary><p><label>Date de l’examen <input type="date" id="exd"></label></p><p class="mut">Ta progression reste dans ce navigateur. Exporte-la pour la garder ou la transférer.</p>'),r=el('div',null,'row'),f=el('input');f.type='file';f.accept='.json';f.hidden=true;
+f.onchange=()=>f.files[0]&&f.files[0].text().then(x=>{const d=JSON.parse(x);if(!d||!d.box||!d.err)throw 0;S=d;S.days=S.days||{};S.ok=S.ok||{};S.due=S.due||{};S.st=S.st||{};S.lu=S.lu||{};save();go('Accueil');toast('Progression restaurée')}).catch(()=>toast('Fichier non reconnu'));
+r.append(btn('Exporter',()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='synapse-progression.json';a.click()}),btn('Importer',()=>f.click()),f);o.append(r);m.append(o);
+$('exd').value=S.exam||'';$('exd').onchange=x=>{S.exam=x.target.value;save();go('Accueil')}}
 function brainTeaser(){const n=BANK.filter(q=>lvl(q)==3).length;m.append(el('div',`<b>${n} réponses ancrées sur ${BANK.length}</b><div class="bar"><i style="width:${n/BANK.length*100}%"></i></div><p class="mut">Une réponse est ancrée après deux réussites.</p>`,'box'))}
 const PAGES={'Accueil':home,'Ma carte mémoire':brain,'Session mémoire':memo,'Rappel actif':recall,'Fiches':()=>{m.append(el('h1','Fiches'));FI.forEach((x,i)=>m.append(fiche(i)))},
 'Défi du jour':()=>{let h=[...day(0)].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);const a=ALL.slice(),l=[];while(l.length<5){h=(h*48271)%2147483647;l.push(a.splice(h%a.length,1)[0])}m.append(el('h1','Défi du jour'),el('p','5 questions, les mêmes toute la journée.','mut'));const z=el('div');m.append(z);run(l,z)},
@@ -261,24 +287,34 @@ const PAGES={'Accueil':home,'Ma carte mémoire':brain,'Session mémoire':memo,'R
 'Études de cas':()=>{m.append(el('h1','Études de cas'));const r=el('div',null,'row'),z=el('div');CASES.forEach(c=>r.append(btn(c[0],()=>{z.innerHTML='';const x=el('div');z.append(el('div',c[1],'box'),x);run(c[2],x)})));m.append(r,z)},
 'Mes erreurs':()=>{m.append(el('h1','Mes erreurs'));const z=el('div');m.append(z);run(errs(),z)},
 'Examen blanc':()=>{m.append(el('h1','Examen blanc'),el('p','30 QCM et un cas de 5 questions, 1 h 30. Format proposé pour l’entraînement.'),btn('Démarrer',exam,'p'))}};
-function exam(){open_('Examen blanc');const c=mix(CASES)[0],list=mix(ALL).slice(0,30).concat(c[2]),ans={},cards=[],end=Date.now()+54e5,clk=el('div');clk.id='clk';m.append(clk);
+let LIVE=false;const leave=()=>{if(LIVE&&!confirm('Quitter l’examen ? Tes réponses seront perdues.'))return false;LIVE=false;return true};
+function exam(){open_('Examen blanc');LIVE=true;remember({n:'Examen blanc'});const c=mix(CASES)[0],list=mix(ALL).slice(0,30).concat(c[2]),ans={},cards=[],end=Date.now()+54e5,clk=el('div');clk.id='clk';m.append(clk);
 list.forEach((q,i)=>{if(i==30)m.append(el('h2',c[0]),el('div',c[1],'box'));const d=card(q,i+1,(v,b,d)=>{ans[i]=v;d.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x==b));tick()});cards.push(d);m.append(d)});
 const stop=btn('Terminer et corriger',fin,'p');m.append(stop);
-function fin(){clearInterval(T);stop.remove();let s=0;list.forEach((q,i)=>{if(ans[i]==q.o[0])s++;mark(q,cards[i],ans[i])});const n=Math.round(s/list.length*200)/10;S.best=Math.max(S.best,n);save();clk.textContent=`Note : ${n}/20. Meilleure note : ${S.best}/20.`;scrollTo(0,0)}
+function fin(){LIVE=false;clearInterval(T);stop.remove();let s=0;list.forEach((q,i)=>{if(ans[i]==q.o[0])s++;mark(q,cards[i],ans[i],true);if(ans[i])S.days[day(0)]=today()+1});const n=Math.round(s/list.length*200)/10;S.best=Math.max(S.best,n);save();clk.textContent=`Note : ${n}/20. Meilleure note : ${S.best}/20.`;scrollTo(0,0)}
 function tick(){const t=Math.max(0,Math.round((end-Date.now())/1000));clk.textContent=`${Math.floor(t/60)} min ${t%60} s, ${Object.keys(ans).length} sur ${list.length} répondues`;if(!t)fin()}
 T=setInterval(tick,1000);tick()}
 function open_(n){clearInterval(T);m.innerHTML='';nav.querySelectorAll('button').forEach(b=>b.className=b.textContent==n?'on':'');scrollTo(0,0)}
-function go(n){open_(n);PAGES[n]()}
+let CUR={n:'Accueil'};
+function remember(r){if(JSON.stringify(r)!=JSON.stringify(CUR)){CUR=r;try{history.pushState(r,'')}catch(e){}}}
+function tabsOn(n){document.querySelectorAll('#tabs button').forEach(b=>b.className=b.dataset.n==n?'on':'')}
+function go(n){if(!leave())return;remember({n});open_(n);tabsOn(n);PAGES[n]()}
 nav.append(el('div','Syn<i>apse</i>','logo'));[['Explorer',['Accueil','Ma carte mémoire']],['Mémoriser',['Session mémoire','Rappel actif','Fiches']],['S’entraîner',['Études de cas','Examen blanc','Mode urgence','Défi du jour']],['Corriger',['Mes erreurs']]].forEach(([g,l])=>{nav.append(el('h3',g));l.forEach(n=>nav.append(btn(n,()=>{document.body.classList.remove('menu');go(n)})))});
 $('burger').onclick=()=>document.body.classList.toggle('menu');const IC={'Accueil':'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z','Ma carte mémoire':'M6 6l6 6 6-6M12 12v7M6 4v4M4 6h4M18 4v4M16 6h4M10 19h4','Session mémoire':'M13 2L4 14h7l-1 8 9-12h-7z','Rappel actif':'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5','Fiches':'M12 6C10 4 6 4 3 5v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14','Études de cas':'M4 8h16v12H4zM9 8V5h6v3M4 13h16','Examen blanc':'M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 9v4l3 2M9 2h6','Mode urgence':'M6 18v-6a6 6 0 0 1 12 0v6M4 21h16M4 18h16M12 2v2','Défi du jour':'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8','Mes erreurs':'M5 3h14v18H5zM9 9l6 6M15 9l-6 6'};
 nav.querySelectorAll('button').forEach(b=>b.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[b.textContent]}"/></svg>`));
 nav.append(el('div','<b>Samah Boudallaa</b><svg class="line" viewBox="0 0 160 12" aria-hidden="true"><path d="M4 8C40 2 90 2 120 6s30 2 36-3"/></svg><small>Data Science Student<br>Data Engineering &amp; AI</small><div><a href="https://github.com/Samah-boudallaa" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/samah-boudallaa-92409a329" target="_blank" rel="noopener">LinkedIn</a></div>','me'));
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-$('find').oninput=e=>{const v=norm(e.target.value.trim());if(v.length<2)return go('Accueil');open_('');const f=FI.map((x,i)=>i).filter(i=>norm(FI[i].join(' ')).includes(v)),l=BANK.filter(q=>norm(q.q+q.o[0]+q.e).includes(v));
+$('find').oninput=e=>{const v=norm(e.target.value.trim());if(!leave()){e.target.value='';return}if(v.length<2){open_(CUR.n);return CUR.k!=null?parcours(CUR.k,CUR.step):PAGES[CUR.n]()}open_('');const f=FI.map((x,i)=>i).filter(i=>norm(FI[i].join(' ')).includes(v)),l=BANK.filter(q=>norm(q.q+q.o[0]+q.e).includes(v));
 m.append(el('h2',`${f.length} fiches, ${l.length} questions`));f.forEach(i=>m.append(fiche(i)));if(l.length)m.append(btn('M’entraîner sur ces questions',()=>series('Recherche',l),'p'))};
 $('theme').onclick=()=>{const r=document.documentElement;r.dataset.theme=S.theme=r.dataset.theme=='light'?'dark':'light';save()};
 document.documentElement.dataset.theme=S.theme||'dark';
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='k'){e.preventDefault();$('find').focus();return}
 if(e.target.tagName=='INPUT'||e.ctrlKey||e.metaKey||e.altKey||!/^[1-4]$/.test(e.key)||$('clk'))return;const b=m.querySelector('.opt:not(:disabled)');if(b)b.parentElement.querySelectorAll('.opt')[e.key-1].click()});
+const veil=el('div');veil.id='veil';veil.onclick=()=>document.body.classList.remove('menu');
+const tabs=el('div');tabs.id='tabs';[['Accueil','Accueil'],['Carte','Ma carte mémoire'],['Session','Session mémoire'],['Erreurs','Mes erreurs']].forEach(([t,n])=>{const b=btn(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>${t}`,()=>{document.body.classList.remove('menu');go(n)});b.dataset.n=n;tabs.append(b)});document.body.append(veil,tabs);
+addEventListener('popstate',e=>{const r=e.state||{n:'Accueil'};if(!leave()){try{history.pushState(CUR,'')}catch(x){}return}CUR=r;$('find').value='';document.body.classList.remove('menu');if(r.k!=null)parcours(r.k,r.step);else{open_(r.n);tabsOn(r.n);PAGES[r.n]()}});
+addEventListener('beforeunload',e=>{if(LIVE){e.preventDefault();e.returnValue=''}});
+addEventListener('keydown',e=>{if(e.key=='Escape')document.body.classList.remove('menu')});
+try{history.replaceState(CUR,'')}catch(e){}
 go('Accueil');
 </script></body></html>
